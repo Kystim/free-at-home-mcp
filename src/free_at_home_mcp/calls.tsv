@@ -1,0 +1,231 @@
+# Calls of the SysAP internal interface (firmware 3.5.3): name, arguments, result, level, note.
+# Names and types are the ones the SysAP web app uses. Level is set by hand.
+RemoteAsyncInterface.createBackupAsync	name:str,comment:str	int	write
+RemoteAsyncInterface.downloadAddon	ref:str	-	danger
+RemoteAsyncInterface.downloadAddonAndAutoStart	ref:str	-	danger
+RemoteAsyncInterface.gatherSupportInfo	-	bytes	read
+RemoteAsyncInterface.getAddonJournal	addonRef:str	bytes	read
+RemoteAsyncInterface.getCompressedJournal	-	bytes	read
+RemoteAsyncInterface.getCompressedPermalog	-	bytes	read
+RemoteAsyncInterface.getMatterThreadDataset	jsonReq:bytes	bytes	danger
+RemoteAsyncInterface.getScript	uid:str	str	read
+RemoteAsyncInterface.getScriptConfiguration	scriptRef:str	str	read
+RemoteAsyncInterface.getZippedDataLogs	-	bytes	read
+RemoteAsyncInterface.invokeRPC	scriptRef:bytes,methodName:bytes,argumentMap:bytes	bytes	danger
+RemoteAsyncInterface.queueScriptDownload	url:str	str	danger
+RemoteAsyncInterface.registerVDeviceFromJson	deviceUUID:str,json:bytes	str	write
+RemoteAsyncInterface.setAddonStoreUrl	url:str	str	danger
+RemoteAsyncInterface.setNotificationNG	vm:map	bytes	write	installer=true; keys of the map unknown
+RemoteAsyncInterface.updateAddon	ref:str	-	danger
+RemoteAsyncInterface.updateAddonStoreEntries	-	-	danger
+RemoteAsyncInterface.updateAddonToStoreVersion	addonRef:str	-	danger
+addErrorMessage	errorText:str	str	write
+addInfoMessage	category:str,severity:str,nameId:int,errorText:str	str	write
+addModule	module:str,path:str,enabled:bool	bool	danger
+allowDetectorPairing	enable:bool	-	danger	installer=true; true opens pairing for new smoke detectors, close it with false
+assignAppToGeoLocation	regionId:str,appId:str	bool	write
+assignConfiguratorDevice	configIdentifier:str,deviceSerial:str	bool	danger
+calcEstimatedRfSwitchTime	-	int	read
+certificateInstall	type:str,privateKey:bytes,certificate:bytes	bool	danger
+checkToken	token:str	bool	danger
+clearConfiguratorData	-	-	danger
+commandZWaveStick	command:int	-	danger
+configuratorExplainAll	configuratorIdentifier:str	str	read
+configuratorExplainCandidate	configuratorIdentifier:str,deviceSerial:str	str	read
+configuratorStartApply	-	bool	danger
+confirmDataPointValueChanged	qid:int,result:int	bool	write
+confirmTermsOfUse	-	bool	danger
+copyDevice	sourceDevice:str,targetDevice:str	bool	danger
+copyTimers	srcTimerProgramId:str,dstTimerProgramId:str	bool	write	copies all timers of one program into another
+createBackup	name:str,comment:str	int	write
+createGeoLocation	name:str,lat:float,lon:float,radius:float	str	write
+createScriptContainer	uid:str	str	write
+createTimeObject	type:str,parentUid:str,channel:str,properties:map	str	write	type timerprogram (parentUid "" channel "" properties displayName,type default|simulation,enabled) or timer; see save_timer_program
+createUser	name:str,role:str	str	danger	role install|config|switch|readonly; new user sets the password at the first login
+createUserWithPermissions	name:str,role:str,permissions:int	str	danger	role install|config|switch|readonly; new user sets the password at the first login
+debugDatabase	command:int	-	danger
+debugFillInputWithGroupAddresses	input:str	-	danger
+debugRemoveAllGroupAddressesFromInput	input:str	-	danger
+deleteBackup	id:int	bool	danger
+deleteDomusAlarmKey	device:str	bool	danger
+deleteLimitedUser	username:str	-	danger
+deleteScript	uid:str	str	danger
+deleteScriptContainer	uid:str	str	danger
+deleteTimeObject	type:str,uid:str	bool	danger	type timerprogram|timer
+deleteUser	jid:str	int	danger	jid as in show users; answers -1 although it works
+disableCloudContact	id:str	-	danger
+downloadBackup	id:int	str	read
+downloadOldPermalog	-	str	read
+downloadPermalog	-	str	read
+downloadRfKey	-	str	danger
+downloadScriptingJournals	-	list	read
+echoTest	message:str,addSender:boolean	str	read
+emitEvent	scriptRef:str,event:str	str	write
+enableCloud	enable:str	bool	danger
+enableCloudService	serviceName:str,enable:bool	int	danger
+enableFHApi	enable:bool	bool	danger
+enableLogic	logicId:str,enabled:str	str	write
+enableModule	module:str,enabled:bool	bool	danger
+enableNest	enable:int	-	danger
+enableSonos	enable:int	-	danger
+enableTemporaryLogging	-	-	write
+enableTimeObject	type:str,uid:str,properties:map	bool	write	timerprogram {enabled:"true"}, timer {paused:"true"}
+enableUser	jid:str,enabled:bool	int	danger	jid as in show users; 0 = done
+enableZWave	enable:bool	-	danger
+generateOneUseToken	-	str	danger
+getAll	language:str,mode:int,formatted:int,latestTimeStamp:int	str	read	mode 2 everything, 3 settings/backups/users only (fast), 4 subset; formatted 0; latestTimeStamp 0
+getAllScripts	-	str	read
+getAllWithSaveState	language:str,mode:int,formatted:int,sessionId:int,restoreId1:int,restoreId2:int	str	write
+getBackup	id:int	bytes	read
+getConfigValue	name:str	str	read
+getContinentAndCountryIDForISOCode	countryCode:str	list	read
+getGroupAddressInfo	groupAddress:str	str	read
+getHardwareVersion	-	int	read
+getIRFilesForDevice	serialNumber:str	str	read
+getISOCodeForCountry	countryID:str	str	read
+getLogfile	-	str	read
+getNotificationNGData	uuid:str,format:str,language:str	map	read
+getRfKey	-	str	danger
+getRoutingInfo	-	str	read
+getSysAPCloudUUID	-	str	read
+getSysAPConfiguration	filter:str	map	read
+getTermsOfUse	language:str	str	read
+ignoreDevices	serialNumbers:list,ignore:int	-	danger
+indicateUserInConfigurationWorld	-	-	write
+kill	flags:int	list	danger
+linkSerialPortToAddOn	serialPort:str,addOnRef:str	-	danger
+listBackups	-	list	read
+loadConfiguratorXML	configXML:str	bool	danger
+loadConfiguratorXMLVerbose	configXML:str	int	danger
+lockInvalidate	active:int	bool	danger
+markAsDefect	serialNumber:str,message:str	bool	danger	needs test mode
+markAsUnresponsive	serialNumber:str,yesNo:int	bool	danger
+mediaEraseAndFormatDisk	devNode:str	-	danger
+mediaExportBackup	id:int,devNode:str	-	danger
+mediaExportRfKey	devNode:str	-	danger
+mediaImportBackup	id:int	-	danger
+mediaImportDeviceFirmware	updFiles:list	-	danger
+mediaImportIrFirmware	irFiles:list	-	danger
+mediaLoggingFilesystemClear	-	-	danger
+mediaLoggingFilesystemMark	devNode:str	-	danger
+mediaRestoreFiles	paths:list	-	danger
+mediaRestoreRfKey	filePath:str	-	danger
+mediaUpdateSysapFirmware	filePath:str	-	danger
+migrationScanForSysAPs	enable:bool	-	danger
+migrationStartTarget	address:str,user:str,password:str	bool	danger
+modifyGeoLocation	regionId:str,name:str,lat:float,lon:float,radius:float	bool	write
+modifyScriptConfiguration	scriptRef:str,values:map	str	write
+modifyTimeObject	type:str,uid:str,properties:map	bool	write	type timerprogram|timer, partial properties
+newPairing	sensorSerial:str,actuatorSerial:str	bool	write	serial/channel each; both must be placed in a room
+newPairingWithScene	sensorSerial:str,actuatorSerial:str,sceneSlot:int	bool	write	only for physical sensors
+newVirtualAppliance	functionId:str,config:map	str	write	functionId 4800 scene, 4802 all off, 4000 switch group, 4001 shutter group, 4002 dimmer group
+orderSensorScenes	sensorSerial:str,first:str,second:str	bool	write
+promoteLimitedUser	username:str,role:str,permissions:int	-	danger
+provideDescription	serialNumber:str,description:str	bool	write
+proxyAttach	serverId:str,clientId:str	bool	danger
+proxyClearFailedList	serverId:str	bool	danger
+proxyDisableAutoConnect	yes_no:int	bool	danger
+proxyForceReadClientList	serverId:str	bool	danger
+proxyGetClients	serverId:str	str	read
+proxyStop	serverId:str	bool	danger
+queryLocations	locale:str,parent:str,searchstring:str,start:int,count:int	map	write
+reboot	flag:int	-	danger
+registerDeviceV3	serialNumber:str,deviceId:int,softwareId:int,iconId:int,deviceFlavor:int	bool	danger
+registerDeviceV4	serialNumber:str,description:str,capabilities:list	bool	danger
+registerDeviceV5	serialNumber:str,description:str,capabilities:list,deviceFlavor:int	bool	danger
+registerVDevice	deviceType:str,deviceUUID:str,config:map	str	write	deviceType e.g. SwitchingActuator, WindowSensor; config ttl, displayname; ready after about 20 s; ttl "0" unregisters
+registerVDeviceV2	deviceType:str,deviceUUID:str,config:map	str	write
+reloadDeviceAndCompareConfiguration	devices:list	-	danger
+reloadDeviceSupportInfo	deviceSerial:str	-	danger
+removeAction	logicId:str,actionId:str	bool	danger
+removeAppFromGeoLocation	regionId:str,appId:str	bool	danger
+removeBookmark	uid:int	bool	danger
+removeContact	id:str	bool	danger
+removeDevices	devices:list	-	danger
+removeEvent	logicId:str,eventId:str	bool	danger
+removeFavorite	pos:str	bool	danger
+removeFloor	uid:str	bool	danger
+removeGeoLocation	regionId:str	bool	danger
+removeLogic	logicId:str	bool	danger
+removeMessage	id:str	bool	danger
+removeNestPairing	-	-	danger
+removeNotification	logicId:str,nfId:str	bool	danger
+removePairing	sensorSerial:str,actuatorSerial:str	bool	danger	serial/channel each
+removePairingWithScene	sensorSerial:str,actuatorSerial:str,sceneSlot:int	bool	danger
+removePartsOfScriptConfiguration	scriptRef:str,keys:list	str	danger
+removePrecondition	logicId:str,pcId:str	bool	danger
+removeRecipient	logicId:str,nfId:str,recId:str	bool	danger
+removeRoom	uidRoom:str	bool	danger
+removeSmokeDetector	serialNumber:str	-	danger	installer=true; use delete smoke_detector
+removeSysAPHttpProxy	remoteUrl:str	-	danger
+removeVirtualAppliance	serial:str	bool	danger	serial WITH channel, e.g. FFFF48000001/ch0000
+replaceDevice	oldDevice:str,newDevice:str	bool	danger
+requestLoginToken	lifetimeSeconds:int	str	danger
+resetAndRemoveDevices	devices:list,flags:int	-	danger
+resetCloudError	-	-	danger
+resolveDomainConflict	domain:int	-	danger
+restartDevices	devices:list	-	danger
+restoreBackup	id:int,flags:int	bool	danger	replaces the whole configuration and restarts
+restoreIntegrationBackup	id:int,source:str,target:str	bool	danger
+restoreSmokeStickBackup	-	bool	danger
+scanForAccessPoints	-	-	danger
+selectNestStructure	structureId:str	-	danger
+selectSonosHouseholdId	householdId:str	-	danger
+sendDictionary	serialNumber:str,id:int,entries:map	bool	write
+sendLifeSign	serialNumber:str	bool	write
+sendProfileNames	channel:str,id:int,names:list	bool	write
+setAction	logicId:str,actionId:str,channel:str,delay:int,trigger:str,dataPointValues:map	str	write	actionId "" creates; trigger enter|leave; values {pairing id: value}
+setApplianceValues	path:str,config:map	bool	write	path serial or serial/channel; keys displayName, floor, room, offsetX, offsetY, selectedIcon, functionId, backgroundImage only. A wrong functionId makes the device defective for good: use set_device
+setBackup	data:bytes	int	danger
+setBackupCompressed	data:bytes	int	danger
+setBookmark	i:int,name:str,url:str,category:str	str	write
+setCloudCredentials	user:str,password:str,services:str	bool	danger
+setContact	id:str,type:str,name:str,config:map	str	write
+setDatapoint	path:str,value:str	bool	write	path serial/channel/idpXXXX: use switch
+setDomusAlarmKey	device:str,encryptedPreKey:str	bool	danger
+setDomusCentralConfigStatus	masterChannelId:str,encryptedPayload:str	bool	danger
+setDomusCentralConfigStatusDebug	masterChannelId:str,combinedPin:str,commandByte:int	bool	danger
+setDomusZoneStatus	zoneChannelId:str,encryptedPayload:str	bool	danger
+setDomusZoneStatusDebug	zoneChannelId:str,combinedPin:str,zoneStatus:int	bool	danger
+setEvent	logicId:str,eventId:str,refId:str,parameterValues:list,delay:int,delayleave:int	str	write	eventId "" creates; refId from show logic_templates
+setFavorite	pos:str,channel:str	str	write	pos index as text; for the logged-in user only
+setFloor	uid:str,name:str,level:int,type:str	str	write	uid "" creates; type floor|attic; at most 5 floors
+setLogic	logicId:str,name:str,enabled:str,preconReevaluate:str,preconAbort:str,eventDisjunction:str	str	write	logicId "" creates; flags are "true"/"false"; see save_logic
+setNotificationNGFeedback	uuid:str,feedbackId:str,value:str	bool	write
+setNotificationWithTrigger	logicId:str,nfId:str,name:str,severity:str,text:str,trigger:str,pause:int	str	write	severity normal|high, trigger enter|leave
+setParameter	path:str,value:str	bool	write	path serial/channel/pmXXXX; no limit check: use set_parameters
+setPrecondition	logicId:str,pcId:str,refId:str,parameterValues:list	str	write	pcId "" creates; refId from show logic_templates
+setRFDeviceScanning	enable:bool	str	danger
+setRecipient	logicId:str,nfId:str,recId:str,type:str,configKeys:list,configValues:list	str	write	type mail|push|app|panel; config as key list and value list
+setRfKey	key:str	bool	danger
+setRoom	name:str,uidRoom:str,uidFloor:str,type:str,configKeys:list,configValues:list	str	write	uidRoom "" creates; type rectangle; config as key list and value list (offsetX, offsetY, width, height, backgroundImage)
+setRoutingThreshold	min:int,acceptable:int,threshold:int	bool	danger
+setScene	channel:str,sceneSlot:int,values:map	-	write	channel of the actuator; sceneSlot number of scXXXX; values {output pairing id: value}
+setScriptConfiguration	scriptRef:str,configuration:str	str	write
+setSmokealarmDisclaimerAcked	acknowledge:bool	-	danger
+setSysAPConfiguration	properties:map	map	danger	names as in show settings: use set_settings
+setSysAPConfigurationSecure	properties:map,verification:str	map	danger
+sshTunnelStart	-	-	danger
+sshTunnelStop	-	-	danger
+startNestPairing	-	-	danger
+startScriptcontainer	uid:str	str	danger	uid as in show addons
+startSysAPHttpProxy	remoteUrl:str	int	danger
+stopScriptcontainer	uid:str	str	danger	uid as in show addons
+switchDomusAlarmZones	device:str,encryptedData:str	bool	danger
+switchRfChannel	channel:int	str	danger
+triggerDeviceCalibration	channel:str	bool	danger
+unassignConfiguratorDevice	configIdentifier:str,deviceSerial:str	bool	danger
+unlinkSerialPort	serialPort:str	-	danger
+unlockCloudContact	id:str	-	danger
+updateBackup	id:int,name:str,comment:str	bool	danger
+updateDeviceHealth	device:str	-	write
+updateFirmware	serialNumbers:list	bool	danger
+updatePresence	regionId:str,appId:str,presence:str	bool	write	deprecated, the SysAP refuses it
+updatePresences	appId:str,regionPresences:map	str	write
+updateScriptContainer	scriptRef:str	str	write
+updateSingleFirmwareForced	serialNumbers:str	bool	danger
+updateSmokeStickManufacturer	-	bool	danger
+updateUser	targetJid:str,name:str,oldPassword:str,newPassword:str,role:str,reset:bool	int	danger	role is mandatory, "" keeps the passwords; reset true sets the default password again; 0 = done
+updateUserDetails	targetJid:str,behaviourFlags:list,grants:list	int	danger	answered -1 in all tests (2026-12-29)
+uploadCoprocessorFirmware	serialNumber:str,subComponentId:int,uniqueFwId:int	bool	danger
+uploadScriptArchive	data:bytes	str	danger

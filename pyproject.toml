@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "free-at-home-mcp"
+version = "0.1.0"
+description = "Unofficial MCP server for Busch-Jaeger/ABB free@home. Read and change timers, logics, scenes, links and device settings, locally and without the cloud."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = ["mcp>=1.20,<2", "websockets>=13,<18", "pynacl>=1.5", "lz4>=4"]
+
+[project.urls]
+Repository = "https://github.com/Kystim/free-at-home-mcp"
+
+[project.scripts]
+free-at-home-mcp = "free_at_home_mcp.server:main"
+free-at-home-fetch-names = "free_at_home_mcp.fetch_names:main"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "COVERAGE.md"]

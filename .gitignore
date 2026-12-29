@@ -1,0 +1,12 @@
+__pycache__/
+*.egg-info/
+.venv/
+dist/
+build/
+# Logins, change log, backups and names of your own system
+*.env
+!example.env
+freeathome-changes.jsonl
+freeathome-files/
+freeathome-names.tsv
+.mcp.json
